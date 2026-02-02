@@ -1,26 +1,27 @@
 import React, { useState } from 'react';
 import { Box, Typography, TextField, Button, Grid } from '@mui/material';
+import { useHardware } from './HardwareContext';
 
-const HardwareSet = ({ hardwareSet, isJoined }) => {
+const HardwareSet = ({ projectId, hardwareSet, isJoined }) => {
   const [quantity, setQuantity] = useState('');
-  const [checkedOut, setCheckedOut] = useState(hardwareSet.checkedOut);
+  const { globalHardware, checkOut, checkIn, getProjectCheckout } = useHardware();
+  
+  const projectCheckedOut = getProjectCheckout(projectId, hardwareSet.name);
+  const globalAvailable = globalHardware[hardwareSet.name].available;
+  const globalTotal = globalHardware[hardwareSet.name].total;
 
   const handleQuantityChange = (event) => {
     setQuantity(event.target.value);
   };
 
   const handleCheckOut = () => {
-    const qty = parseInt(quantity);
-    if (qty && qty > 0 && qty <= (hardwareSet.available - checkedOut)) {
-      setCheckedOut(checkedOut + qty);
+    if (checkOut(projectId, hardwareSet.name, quantity)) {
       setQuantity('');
     }
   };
 
   const handleCheckIn = () => {
-    const qty = parseInt(quantity);
-    if (qty && qty > 0 && qty <= checkedOut) {
-      setCheckedOut(checkedOut - qty);
+    if (checkIn(projectId, hardwareSet.name, quantity)) {
       setQuantity('');
     }
   };
@@ -28,7 +29,7 @@ const HardwareSet = ({ hardwareSet, isJoined }) => {
   return (
     <Box sx={{ mb: 2, p: 2, border: '1px solid #ddd', borderRadius: 1 }}>
       <Typography variant="subtitle2" gutterBottom>
-        {hardwareSet.name}: {checkedOut}/{hardwareSet.available}
+        {hardwareSet.name}: {projectCheckedOut}/{globalTotal} (Available: {globalAvailable})
       </Typography>
       
       {isJoined && (
@@ -50,7 +51,7 @@ const HardwareSet = ({ hardwareSet, isJoined }) => {
               size="small"
               fullWidth
               onClick={handleCheckIn}
-              disabled={!quantity || checkedOut === 0}
+              disabled={!quantity || projectCheckedOut === 0}
             >
               Check In
             </Button>
@@ -61,7 +62,7 @@ const HardwareSet = ({ hardwareSet, isJoined }) => {
               size="small"
               fullWidth
               onClick={handleCheckOut}
-              disabled={!quantity || checkedOut >= hardwareSet.available}
+              disabled={!quantity || parseInt(quantity) > globalAvailable}
             >
               Check Out
             </Button>

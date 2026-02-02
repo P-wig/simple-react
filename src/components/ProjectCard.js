@@ -10,28 +10,29 @@ const ProjectCard = ({ project }) => {
   };
 
   return (
-    <Card sx={{ width: '100%', p: 2 }}>
-      <CardContent>
-        <Grid container spacing={3} alignItems="flex-start">
-          {/* Left side - Project info */}
-          <Grid item xs={12} md={3}>
-            <Typography variant="h6" component="h2" gutterBottom>
-              {project.name}
-            </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
-              Authorized Users:
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {project.users.join(', ')}
-            </Typography>
+    <Card sx={{ width: '100%', p: 2, mb: 2 }}>
+      <CardContent sx={{ p: 3 }}>
+        <Grid container spacing={4} alignItems="flex-start">
+          <Grid item xs={12} sm={4} md={3}>
+            <Box sx={{ minHeight: '100px' }}>
+              <Typography variant="h6" component="h2" gutterBottom sx={{ fontWeight: 'bold' }}>
+                {project.name}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" gutterBottom sx={{ fontWeight: 'medium' }}>
+                Authorized Users:
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.4 }}>
+                {project.users.join(', ')}
+              </Typography>
+            </Box>
           </Grid>
 
-          {/* Middle - Hardware sets */}
-          <Grid item xs={12} md={7}>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Grid item xs={12} sm={6} md={7}>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, pl: { sm: 2 } }}>
               {project.hardwareSets.map(hwSet => (
                 <HardwareSet 
                   key={hwSet.id} 
+                  projectId={project.id}
                   hardwareSet={hwSet}
                   isJoined={isJoined}
                 />
@@ -39,17 +40,22 @@ const ProjectCard = ({ project }) => {
             </Box>
           </Grid>
 
-          {/* Right side - Join button */}
-          <Grid item xs={12} md={2}>
-            <Button 
-              variant={isJoined ? "outlined" : "contained"} 
-              color="primary" 
-              fullWidth
-              onClick={handleJoinLeave}
-              sx={{ height: 'fit-content' }}
-            >
-              {isJoined ? 'Leave' : 'Join'}
-            </Button>
+          <Grid item xs={12} sm={2} md={2}>
+            <Box sx={{ display: 'flex', justifyContent: { xs: 'flex-start', sm: 'center' }, pl: { sm: 1 } }}>
+              <Button 
+                variant={isJoined ? "outlined" : "contained"} 
+                color="primary" 
+                onClick={handleJoinLeave}
+                sx={{ 
+                  height: 'fit-content',
+                  minWidth: '80px',
+                  px: 2,
+                  py: 1
+                }}
+              >
+                {isJoined ? 'Leave' : 'Join'}
+              </Button>
+            </Box>
           </Grid>
         </Grid>
       </CardContent>

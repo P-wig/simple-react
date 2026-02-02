@@ -9,8 +9,8 @@ const Projects = () => {
       name: 'Project Name 1',
       users: ['user1', 'user2', 'user3'],
       hardwareSets: [
-        { id: 1, name: 'HWSet1', available: 100, checkedOut: 0 },
-        { id: 2, name: 'HWSet2', available: 100, checkedOut: 0 }
+        { id: 1, name: 'HWSet1' },
+        { id: 2, name: 'HWSet2' }
       ]
     },
     {
@@ -18,8 +18,8 @@ const Projects = () => {
       name: 'Project Name 2',
       users: ['user4', 'user5', 'user6'],
       hardwareSets: [
-        { id: 1, name: 'HWSet1', available: 100, checkedOut: 0 },
-        { id: 2, name: 'HWSet2', available: 100, checkedOut: 0 }
+        { id: 1, name: 'HWSet1' },
+        { id: 2, name: 'HWSet2' }
       ]
     },
     {
@@ -27,8 +27,8 @@ const Projects = () => {
       name: 'Project Name 3',
       users: ['user7', 'user8', 'user9'],
       hardwareSets: [
-        { id: 1, name: 'HWSet1', available: 100, checkedOut: 0 },
-        { id: 2, name: 'HWSet2', available: 100, checkedOut: 0 }
+        { id: 1, name: 'HWSet1' },
+        { id: 2, name: 'HWSet2' }
       ]
     }
   ]);
